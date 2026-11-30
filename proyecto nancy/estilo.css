@@ -1,0 +1,120 @@
+body {
+  margin: 0;
+}
+
+header {
+    font-family: Arial, Helvetica, sans-serif;
+  background-color: #e5322d;
+  border-radius: 20px;
+  padding: 20px 50px;
+  margin: 15px;
+}
+
+header .contenedor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header .marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  
+}
+
+header .menu ul {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+header .menu a {
+  text-decoration: none;
+  padding: 8px 14px;
+}
+
+nav a{
+    color: white;
+    text-decoration: none;
+}
+
+header a{
+    color: white;
+    text-decoration: none;
+}
+
+h1 {
+  color: #e5322d;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: left;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+main ul {
+  list-style-position: outside;
+  padding-left: 25px;
+}
+
+.tabla-contenedor {
+  display: block;
+}
+
+.tabla-contenedor {
+  display: block;
+}
+
+.tabla {
+  margin: 0;
+}
+
+.tabla th,
+.tabla td {
+  padding: 8px 25px;
+}
+
+.tabla th:nth-child(2),
+.tabla th:nth-child(3),
+.tabla td:nth-child(2),
+.tabla td:nth-child(3) {
+  text-align: center;
+  min-width: 60px;
+}
+
+main p:has(a) {
+  text-align: left;
+}
+
+
+
+.tabla {
+  margin: 0;
+}
+
+main p:has(a) {
+  text-align: left;
+}
+
+h1 {
+  color: #e5322d;
+  text-align: center;
+}
+
+footer{
+    background-color: #f5f5f5f6;
+    color: #6b6b75;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-top: 40px;
+}
