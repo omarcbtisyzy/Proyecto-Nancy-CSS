@@ -1,94 +1,184 @@
-body
-{
-    background-color: white;
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.6;
+/* ===== Estilos de Cuidémonos ===== */
+
+/* ----- General ----- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  background-color: #F5F5F6;
+  color: #1C1C1E;
 }
 
-header
-{
-    background-color: red;
-    border-radius: 20px;
+a { color: #B8211D; }
+
+/* "Saltar al contenido": solo aparece al usar el teclado */
+body > a {
+  position: absolute;
+  left: 10px;
+  top: -50px;
+  background-color: #1C1C1E;
+  color: #FFFFFF;
+  padding: 8px 14px;
 }
 
-nav table {
-  border-collapse: collapse;
-  margin-left: auto;
+body > a:focus { top: 0; }
+
+/* ----- Encabezado rojo ----- */
+header { background-color: #E5322D; padding: 12px 20px; }
+
+header > div {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+header > div > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #FFFFFF;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Fondo blanco para que el escudo rojo se vea */
+header img { background-color: #FFFFFF; border-radius: 50%; padding: 5px; }
+
+/* ----- Menú ----- */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
 }
 
 nav a {
-  color: white;
+  display: block;
+  padding: 8px 14px;
+  color: #FFFFFF;
   text-decoration: none;
+  border-radius: 20px;
 }
 
-header a {
-  color: white;
+nav a:hover { background-color: #B8211D; }
+
+/* Página donde estás */
+nav a[aria-current="page"] { background-color: #FFFFFF; color: #B8211D; font-weight: bold; }
+
+/* ----- Contenido ----- */
+main { max-width: 1000px; margin: 0 auto; padding: 30px 20px; }
+
+h1 {
+  font-size: 40px;
+  margin: 0 0 20px 0;
+  border-bottom: 4px solid #E5322D;
+  padding-bottom: 10px;
+}
+
+h2 { font-size: 26px; margin: 0 0 15px 0; color: #B8211D; }
+
+section, aside {
+  background-color: #FFFFFF;
+  border: 1px solid #E4E5E7;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 25px 0;
+}
+
+/* ----- Avisos ----- */
+aside { border-left: 6px solid #8A8D93; }
+
+aside p { margin: 0; }
+
+/* Aviso rojo de emergencia (el que va debajo del título) */
+h1 + aside { background-color: #FDECEB; border-color: #E5322D; }
+
+/* ----- Llamar (texto fijo, sin efectos) ----- */
+section[aria-labelledby="t-llamar"] p {
+  background-color: #FDECEB;
+  border-left: 6px solid #E5322D;
+  padding: 12px 15px;
+  margin: 0 0 10px 0;
+}
+
+section[aria-labelledby="t-llamar"] a {
+  color: #1C1C1E;
+  font-weight: bold;
   text-decoration: none;
+  cursor: default;
 }
 
-header div
-{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 20px;
+/* ----- Tabla ----- */
+section div { overflow-x: auto; }
+
+table { width: 100%; min-width: 600px; border-collapse: collapse; }
+
+caption {
+  text-align: left;
+  color: #8A8D93;
+  font-size: 15px;
+  padding-bottom: 10px;
 }
 
-header div > a
-{
-    display: flex;
-    align-items: center;
-    gap: 10px;
+th, td { text-align: left; padding: 12px; border: 1px solid #E4E5E7; }
+
+thead th { background-color: #E5322D; color: #FFFFFF; }
+
+tbody tr:nth-child(even) { background-color: #F5F5F6; }
+
+/* ----- Lista de pasos con círculos ----- */
+ol {
+  list-style: none;
+  counter-reset: paso;
+  margin: 0;
+  padding: 0;
 }
 
-header img
-{
-    width: 60px;
-    height: 60px;
+ol li {
+  counter-increment: paso;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
 }
 
-nav td
-{
-    padding: 0 12px;
+ol li::before {
+  content: counter(paso);
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #E4E5E7;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-main
-{
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 20px;
+/* ----- Pie de página ----- */
+footer {
+  background-color: #FFFFFF;
+  border-top: 4px solid #E5322D;
+  padding: 20px;
+  font-size: 16px;
 }
 
-h1
-{
-    color: red;
-}
+footer > div { max-width: 1000px; margin: 0 auto; }
 
-details
-{
-    background-color: #F5F5F6;
-    border-radius: 10px;
-    padding: 10px 15px;
-    margin-bottom: 10px;
-}
+footer p { margin: 5px 0; }
 
-summary
-{
-    font-weight: bold;
-    cursor: pointer;
-}
-
-dt
-{
-    font-weight: bold;
-    margin-top: 10px;
-}
-
-footer
-{
-    background-color: #F5F5F6;
-    color: #6B6E75;
-    border-radius: 10px;
-    padding: 15px 20px;
-    margin-top: 40px;
+/* ----- Celular ----- */
+@media (max-width: 600px) {
+  h1 { font-size: 30px; }
+  header > div { justify-content: center; }
 }
