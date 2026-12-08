@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encuesta · Cuidémonos</title>
+  <meta name="description" content="Encuesta anónima para la comunidad del plantel. Las respuestas solo se guardan en tu dispositivo.">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header>
+    <div class="contenedor">
+      <a class="marca" href="index.html">
+        <img src="logo.png" alt="" width="40" height="40">
+        <span>Cuidémonos</span>
+      </a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="problema.html">El problema</a></li>
+          <li><a href="autocuidado.html">Autocuidado</a></li>
+          <li><a href="ayuda.html">Ayuda</a></li>
+          <li><a href="la-app.html">La app</a></li>
+          <li><a href="Preguntas.html">Preguntas</a></li>
+          <li><a href="encuesta.html" class="activo" aria-current="page">Encuesta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <h1>Encuesta anónima</h1>
+    <p>Contesta en un minuto. Con las respuestas de todo el grupo llenaremos la tabla de la página <a href="problema.html">El problema</a>.</p>
+
+    <aside class="aviso aviso-rojo">
+      <p><strong>Esto no es una línea de ayuda ni un reporte.</strong> Si estás en peligro, llama ahora: consulta los <a href="ayuda.html">números de ayuda</a>. Si sufres acoso, cuéntaselo a dirección u orientación educativa.</p>
+    </aside>
+
+    <aside class="aviso">
+      <p><strong>Tu privacidad.</strong> No pedimos tu nombre. No escribas nombres, teléfonos ni descripciones de personas. Tus respuestas se guardan solo en este dispositivo, dentro de tu navegador.</p>
+    </aside>
+
+    <section aria-labelledby="t-contesta">
+      <h2 id="t-contesta">Contesta la encuesta</h2>
+
+      <form id="form-encuesta" novalidate>
+        <fieldset>
+          <legend>Sobre ti</legend>
+
+          <p class="pregunta"><label for="semestre">Semestre</label></p>
+          <select id="semestre" name="semestre">
+            <option value="">Elige uno</option>
+            <option value="1">1.º</option>
+            <option value="2">2.º</option>
+            <option value="3">3.º</option>
+            <option value="4">4.º</option>
+            <option value="5">5.º</option>
+            <option value="6">6.º</option>
+          </select>
+
+          <p class="pregunta">Turno</p>
+          <label><input type="radio" name="turno" value="matutino"> Matutino</label>
+          <label><input type="radio" name="turno" value="vespertino"> Vespertino</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Preguntas</legend>
+
+          <p class="pregunta">1. ¿Has sentido miedo al llegar o salir del plantel?</p>
+          <label><input type="radio" name="p1" value="si"> Sí</label>
+          <label><input type="radio" name="p1" value="no"> No</label>
+
+          <p class="pregunta">2. ¿Conoces a alguien a quien hayan robado o agredido cerca del plantel?</p>
+          <label><input type="radio" name="p2" value="si"> Sí</label>
+          <label><input type="radio" name="p2" value="no"> No</label>
+
+          <p class="pregunta">3. ¿Sabes a qué número llamar en una emergencia?</p>
+          <label><input type="radio" name="p3" value="si"> Sí</label>
+          <label><input type="radio" name="p3" value="no"> No</label>
+        </fieldset>
+
+        <p id="mensaje" class="mensaje oculto"></p>
+
+        <p>
+          <button class="btn btn--primario" type="submit">Enviar respuestas</button>
+        </p>
+      </form>
+    </section>
+
+    <section aria-labelledby="t-resultados">
+      <h2 id="t-resultados">Resultados en este dispositivo</h2>
+      <p>Si todo el grupo contesta en la misma computadora, aquí se van sumando las respuestas.</p>
+      <div class="tabla-contenedor">
+        <table class="tabla-centrada">
+          <caption>Tabla 1. Respuestas guardadas en este navegador (<span id="total">0</span> en total)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Pregunta</th>
+              <th scope="col">Sí</th>
+              <th scope="col">No</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">¿Has sentido miedo al llegar o salir del plantel?</th>
+              <td id="p1-si">0</td>
+              <td id="p1-no">0</td>
+            </tr>
+            <tr>
+              <th scope="row">¿Conoces a alguien a quien hayan robado o agredido cerca del plantel?</th>
+              <td id="p2-si">0</td>
+              <td id="p2-no">0</td>
+            </tr>
+            <tr>
+              <th scope="row">¿Sabes a qué número llamar en una emergencia?</th>
+              <td id="p3-si">0</td>
+              <td id="p3-no">0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <button id="borrar" class="btn" type="button">Borrar resultados</button>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      <p>Proyecto PAEC · Técnico en Programación · Tercer semestre. Sitio informativo: no guarda datos personales.</p>
+      <p><a href="ayuda.html">Números de ayuda</a></p>
+    </div>
+  </footer>
+  <script src="encuesta.js"></script>
+</body>
+</html>
